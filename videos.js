@@ -25,4 +25,4 @@ window.VIDEOS = [
 //  https://www.linkedin.com/in/your-name  (not the /feed/ link).
 //  The LinkedIn button in the Contact section appears once this is set.
 // ─────────────────────────────────────────────────────────────
-window.LINKEDIN = "";
+window.LINKEDIN = "https://www.linkedin.com/in/aidan-creel-9119a4436/";
