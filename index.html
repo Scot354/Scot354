@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aidan Creel — Video Editor</title>
+<meta name="claude:search" content="A one-page portfolio site for a freelance video editor and film graduate. Visitors see an editing-timeline hero, a reel of video samples, services offered, production credits, background and a contact section. Dark, cinematic look like a video editing app's timeline panel.">
+<meta name="description" content="Aidan Creel: freelance video editor based in Tampa, Florida. Full Sail University film graduate (2026). Short films, promos and social video.">
+<meta property="og:title" content="Aidan Creel, Video Editor">
+<meta property="og:description" content="Freelance video editor in Tampa, Florida. Short films, promos and social video.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a working editor's calling card, calm and confident, a touch of suspense
+   IDEA   an editing suite's timeline panel: tracks, clips, a playhead, timecode
+   PICTURE the hero timeline, drawn to the screen, playhead sweeping across Aidan's credits
+   COLOUR one night palette: graphite ground, bone ink, slate-blue video clips, green audio, red playhead
+   TYPE   Barlow Condensed 700 (slate lettering) + Barlow
+   LAYOUT laptop: name and pitch across the top, full-width timeline beneath; phone: name, timeline, buttons */
+:root{color-scheme:dark;--bg:#111214;--panel:#1a1c20;--line:#2b2e34;--ink:#ece7df;--mute:#a19d95;--red:#e5422f;--vid:#4f6d93;--vid2:#6a5d97;--aud:#3f8460}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:20px}
+h3{font-size:24px}
+p{margin:0 0 14px;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.mute{color:var(--mute)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 20px;padding:10px max(5vw,16px)}
+nav .links{display:flex;flex-wrap:wrap;gap:0 18px}
+nav .links a{text-decoration:none;color:var(--mute);padding:10px 0;font-weight:500}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+/* hero */
+.hero{padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(32px,5vw,64px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(48px,10vw,120px);line-height:.92}
+.role{font:600 clamp(22px,3vw,30px)/1.2 "Barlow Condensed",sans-serif;color:var(--mute);margin-top:10px}
+.pitch{font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:16px;color:var(--ink);font-family:inherit}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+@media(hover:hover){.btn:hover{filter:brightness(1.12)}}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.suite{background:#0b0c0e;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.suite-bar{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.tc{font-variant-numeric:tabular-nums;color:var(--red);font-weight:600;white-space:nowrap}
+.fig{position:relative;height:clamp(220px,30vw,340px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 13px Barlow,sans-serif}
+/* work */
+.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.alt .card{background:var(--bg)}
+.frame{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center}
+.frame iframe,.frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6));cursor:pointer;display:grid;place-items:center}
+.play span{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.play span::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:5px}
+.card .meta{padding:14px 16px 16px}
+.card .meta p{margin:6px 0 0;font-size:15px}
+.empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);border:1px dashed var(--line);border-radius:6px;padding:24px}
+.empty svg{width:72px;height:72px}
+.empty p{margin:4px 0 0}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px}
+.svc div{border-top:2px solid var(--line);padding-top:16px}
+.svc p{margin:8px 0 0;color:var(--mute);font-size:16px}
+/* credits */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.credits{list-style:none;margin:0;padding:0}
+.credits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.credits b{font-weight:600}
+.credits .when{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.credits .what{grid-column:1/-1;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 24px}
+.tags li{border:1px solid var(--line);border-radius:3px;padding:4px 12px;font-size:15px}
+.tags.tools li{border-color:var(--vid);color:#c9d6e8}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.mail{font:700 clamp(26px,4.4vw,44px)/1.1 "Barlow Condensed",sans-serif;overflow-wrap:anywhere;text-decoration:none;border-bottom:2px solid var(--red)}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--mute)}
+.facts span:last-child{text-align:right}
+#copied{color:var(--mute);font-size:15px;margin-left:8px}
+/* about + photo (photo.jpg shows only if the file exists) */
+.me{display:none;margin:0}
+.me img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.with-photo{display:grid;grid-template-columns:minmax(0,431px) minmax(0,1fr);gap:32px 48px;align-items:start}
+.with-photo .me{display:block}
+@media(min-width:641px){.with-photo .me{margin-top:6px}}
+@media(max-width:1100px){.with-photo .split{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:640px){.with-photo{grid-template-columns:minmax(0,1fr)}.with-photo .me{max-width:489px}}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:820px){.hero-top,.split,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+nav .wrap{flex-wrap:nowrap;padding-block:4px}
+
+nav .links{flex-wrap:nowrap;overflow-x:auto;gap:0 20px;font-size:16px;scrollbar-width:none;margin-inline:auto}
+nav .links a{flex:none;padding:12px 0}
+.btns .btn{flex:1 1 auto;justify-content:center}
+.empty{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#credits">Credits</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Aidan Creel</h1>
+        <div class="role">Video editor in Tampa, Florida</div>
+      </div>
+      <div>
+        <p class="pitch">Full Sail University film graduate (Class of 2026), editing in Adobe Premiere Pro. I cut short films, promos and social video, turn projects around on schedule, and bring an on-set crew member's sense of how footage actually gets made.</p>
+        <div class="btns">
+          <a class="btn main" href="#contact">Hire me for a project</a>
+          <a class="btn" href="#work">See my work</a>
+        </div>
+      </div>
+    </div>
+    <div class="suite" aria-label="Illustration of an editing timeline">
+      <div class="suite-bar"><span>Sequence: Aidan_Creel_Reel</span><span class="tc" id="tc">00:00:00:00</span></div>
+      <div class="fig" id="fig"><svg id="tl" role="img" aria-label="Editing timeline with video and audio tracks and a moving playhead"></svg></div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <div id="reel"></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What I can do for you</h2>
+    <div class="svc">
+      <div><h3>Short film editing</h3><p>Assembly through fine cut: organizing footage, building scenes, pacing and performance selects. Suspense and slow-burn tension are favorites.</p></div>
+      <div><h3>Promos &amp; trailers</h3><p>Tight cuts for local businesses, events and creators, built to hold attention in the first few seconds.</p></div>
+      <div><h3>Social &amp; short-form</h3><p>Vertical and square versions for Instagram, TikTok and YouTube Shorts, with captions and clean exports.</p></div>
+      <div><h3>Finishing basics</h3><p>Sound sync, dialogue cleanup, music edits, titles and basic color correction in Premiere Pro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="credits">
+  <div class="wrap split">
+    <div>
+      <h2>Production credits</h2>
+      <ul class="credits">
+        <li><b>The Fruit of the Vine</b><span class="when">Nov 2025</span><span class="what">Short film · Production assistant</span></li>
+        <li><b>The Other Side</b><span class="when">Jul 2025</span><span class="what">Short film · Production assistant</span></li>
+        <li><b>Shoot First, Love Later</b><span class="when">Jun 2025</span><span class="what">Short film · Production assistant</span></li>
+        <li><b>Breaking Chains</b><span class="when">2025</span><span class="what">Full Sail student production · PA / grip</span></li>
+        <li><b>The Companion</b><span class="when">2025</span><span class="what">Full Sail student production · PA / grip</span></li>
+        <li><b>Totally Metal</b><span class="when">2025</span><span class="what">Full Sail student production · PA / grip</span></li>
+        <li><b>The Film We Never Made</b><span class="when">2025</span><span class="what">Full Sail student production · PA / grip</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <h3 class="mute" style="font-size:20px;margin-bottom:10px">Video editing</h3>
+      <p>Adobe Premiere Pro is my everyday tool, and I'm highly skilled in it. I work quickly and precisely across the whole edit, from organizing raw footage to delivering final exports.</p>
+      <ul class="tags tools">
+        <li>Adobe Premiere Pro</li><li>Footage organization &amp; bins</li><li>Assembly to fine cut</li><li>Pacing &amp; story structure</li>
+        <li>J and L cuts</li><li>Multicam editing</li><li>Dialogue &amp; audio sync</li><li>Audio mixing &amp; cleanup</li>
+        <li>Color correction (Lumetri)</li><li>Keyframing &amp; motion</li><li>Titles &amp; captions</li><li>Proxies for heavy footage</li>
+        <li>Exports for web &amp; social</li><li>Storyboarding</li>
+      </ul>
+      <h3 class="mute" style="font-size:20px;margin-bottom:10px">On set</h3>
+      <ul class="tags"><li>Production assistance</li><li>Grip &amp; lighting support</li><li>Set operations</li><li>Crew coordination</li></ul>
+      <h3 class="mute" style="font-size:20px;margin-bottom:10px">Working style</h3>
+      <ul class="tags"><li>Meets deadlines</li><li>Efficient under time pressure</li><li>Clear communication</li><li>Task-oriented</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <figure class="me"><img id="photo" src="photo.jpg" alt="Aidan Creel" width="1200" height="900"></figure>
+    <div class="split">
+    <div>
+      <h2>About</h2>
+      <p>I'm a Tampa-based video editor. In November 2026 I graduated from Full Sail University in Orlando with a bachelor's degree in film. I grew up between Birmingham, Alabama and Navarre, Florida, moved to Tampa in 2019, and studied in Orlando before returning to Tampa.</p>
+      <p>Most of my set time has been as a production assistant and grip on student and independent shorts, keeping crews moving and shoots on schedule. That shapes how I edit: I know what a long day of coverage looks like, and I build a cut around the footage that's actually there.</p>
+    </div>
+    <div>
+      <h2>What I'm drawn to</h2>
+      <p>Mystery, suspense and horror, especially the twist-driven thrillers of the early 2000s, where the edit hides as much as it shows. I like pacing that builds pressure and reveals that land.</p>
+      <p>I also like clear, well-run projects: defined deliverables, honest timelines and notes I can act on. Off the clock you'll usually find me writing fiction or at the gym.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Have footage that needs a cut?</h2>
+      <p>Tell me what you're making, how long it should run and when you need it. I'll reply with a time estimate and a quote.</p>
+      <p style="margin-top:22px"><a class="mail" href="mailto:acreel335@gmail.com">acreel335@gmail.com</a></p>
+      <div class="btns">
+        <a class="btn main" href="mailto:acreel335@gmail.com?subject=Video%20editing%20project">Email me</a>
+        <a class="btn" id="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+        <button class="btn" id="copy" type="button">Copy email</button><span id="copied" aria-live="polite"></span>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span>Based in</span><span>Tampa, FL</span></li>
+      <li><span>Works</span><span>Remote, or on site around Tampa Bay</span></li>
+      <li><span>Editing in</span><span>Adobe Premiere Pro</span></li>
+      <li><span>Education</span><span>Bachelor's in Film, Full Sail University, 2026</span></li>
+      <li><span>Available for</span><span>Freelance projects</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Aidan Creel</span><span>Video editing · Tampa, Florida</span></div>
+</footer>
+
+<script src="videos.js"></script>
+<script>
+{
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // ---- LinkedIn button: shows only when a profile link is set in videos.js ----
+  const li = document.getElementById("linkedin"), liUrl = String(window.LINKEDIN || "");
+  if (/^https:\/\/(www\.)?linkedin\.com\/in\/[^\/]+/.test(liUrl)) { li.href = liUrl; li.hidden = false; }
+
+  // ---- photo: show the About photo only if photo.jpg exists ----
+  const photo = document.getElementById("photo");
+  const showPhoto = () => photo.closest(".about").classList.add("with-photo");
+  if (photo.complete && photo.naturalWidth) showPhoto(); else photo.addEventListener("load", showPhoto);
+
+  // ---- video reel ----
+  const parse = url => {
+    let m;
+    if ((m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/)))
+      return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
+    if ((m = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/)))
+      return { embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1`, thumb: "" };
+    return null;
+  };
+  const vids = (window.VIDEOS || []).map(v => ({ ...v, src: parse(v.url) })).filter(v => v.src);
+  const reel = document.getElementById("reel");
+  if (!vids.length) {
+    reel.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="18" width="60" height="44" rx="4" fill="#1f2228" stroke="#3a3e46"/><path d="M6 18 62 8l3 10H6z" fill="#ece7df"/><path d="M14 16.6 20 7M28 14l6-9.6M42 11.6 48 2" stroke="#111214" stroke-width="5"/><path d="M30 32v18l15-9z" fill="#e5422f"/></svg>
+      <div><h3>Editing samples are being prepared</h3><p class="mute">New cuts will be posted here soon. In the meantime, I'm happy to send private links to recent work. <a href="#contact">Get in touch</a>.</p></div>
+    </div>`;
+  } else {
+    reel.className = "reel";
+    reel.innerHTML = vids.map((v, i) => `<article class="card">
+      <div class="frame">${v.src.thumb ? `<img src="${esc(v.src.thumb)}" alt="" loading="lazy">` : ""}
+        <button class="play" data-i="${i}" aria-label="Play ${esc(v.title)}"><span></span></button></div>
+      <div class="meta"><h3>${esc(v.title)}</h3>
+        <div class="mute">${[v.role, v.year].filter(Boolean).map(esc).join(" · ")}</div>
+        ${v.note ? `<p>${esc(v.note)}</p>` : ""}</div>
+    </article>`).join("");
+    reel.addEventListener("click", e => {
+      const b = e.target.closest(".play"); if (!b) return;
+      const v = vids[+b.dataset.i];
+      b.parentElement.innerHTML = `<iframe src="${esc(v.src.embed)}" title="${esc(v.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    });
+  }
+
+  // ---- copy email ----
+  document.getElementById("copy").addEventListener("click", async () => {
+    const out = document.getElementById("copied");
+    try { await navigator.clipboard.writeText("acreel335@gmail.com"); out.textContent = "Copied"; }
+    catch { out.textContent = "acreel335@gmail.com"; }
+  });
+
+  // ---- hero timeline ----
+  const svg = document.getElementById("tl"), fig = document.getElementById("fig"), tcEl = document.getElementById("tc");
+  const tracks = [
+    { name: "V2", kind: "v2", clips: [[0.06, 0.16, "Title"], [0.58, 0.70, "Lower third"], [0.88, 0.97, "End card"]] },
+    { name: "V1", kind: "vid", clips: [[0, 0.14, "Cold open"], [0.14, 0.31, "Sc 4 · hallway"], [0.31, 0.45, "Sc 5"], [0.45, 0.66, "Sc 9 · the reveal"], [0.66, 0.84, "Sc 12"], [0.84, 1, "Credits"]] },
+    { name: "A1", kind: "aud", clips: [[0, 0.33, "Dialogue"], [0.33, 0.66, "Dialogue"], [0.66, 1, "Dialogue"]] },
+    { name: "A2", kind: "aud", clips: [[0.04, 0.52, "Score"], [0.54, 0.96, "Score"]] }
+  ];
+  const col = { vid: "var(--vid)", v2: "var(--vid2)", aud: "var(--aud)" };
+  const DUR = 24; // seconds of fake sequence time per sweep
+  let W = 0, H = 0, L = 48, R = 12, T = 30;
+  const draw = () => {
+    W = fig.clientWidth; H = fig.clientHeight; if (!W || !H) return;
+    const small = W < 520, rowH = (H - T - 10) / tracks.length, span = W - L - R;
+    let s = 7, wave = "";
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    let out = `<rect x="0" y="0" width="${W}" height="${T - 6}" fill="#15171b"/>`;
+    const step = small ? 6 : 4;
+    for (let i = 0; i <= DUR; i += step) {
+      const x = L + span * i / DUR;
+      out += `<line x1="${x}" y1="${T - 14}" x2="${x}" y2="${T - 6}" stroke="#4a4e57"/>`;
+      if (i < DUR) out += `<text x="${x + 4}" y="${T - 12}" fill="#7d7a73">00:00:${String(i).padStart(2, "0")}</text>`;
+    }
+    tracks.forEach((t, r) => {
+      const y = T + r * rowH, h = rowH - 6;
+      out += `<rect x="0" y="${y}" width="${L - 6}" height="${h}" fill="#1a1c20"/><text x="${(L - 6) / 2}" y="${y + h / 2 + 5}" text-anchor="middle" fill="#a19d95">${t.name}</text>`;
+      t.clips.forEach(([a, b, label]) => {
+        const x = L + span * a + 1, w = span * (b - a) - 2;
+        out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col[t.kind]}"/><rect x="${x}" y="${y}" width="${w}" height="2" rx="1" fill="#fff" opacity=".25"/>`;
+        if (t.kind === "aud") {
+          let d = "", mid = y + h / 2;
+          for (let px = x + 3; px < x + w - 3; px += 3) { const a2 = (0.15 + rnd() * 0.75) * h * 0.38; d += `M${px.toFixed(1)} ${(mid - a2).toFixed(1)}V${(mid + a2).toFixed(1)}`; }
+          wave += `<path d="${d}" stroke="#bfe3cc" stroke-opacity=".45" stroke-width="1.5"/>`;
+        }
+        const fits = label.length * 7 + 12 < w;
+        if (fits && h > 22) out += `<text x="${x + 7}" y="${y + 17}" fill="#fff">${label}</text>`;
+      });
+    });
+    out += wave + `<g id="ph"><line x1="0" y1="${T - 14}" x2="0" y2="${H}" stroke="var(--red)" stroke-width="2"/><path d="M-7 ${T - 20}h14v7l-7 7-7-7z" fill="var(--red)"/></g>`;
+    svg.innerHTML = out;
+    place(last);
+  };
+  let last = 0.36;
+  const place = f => {
+    const ph = document.getElementById("ph"); if (!ph) return;
+    ph.setAttribute("transform", `translate(${L + (W - L - R) * f},0)`);
+    const secs = f * DUR, fr = Math.floor((secs % 1) * 24);
+    tcEl.textContent = `00:00:${String(Math.floor(secs)).padStart(2, "0")}:${String(fr).padStart(2, "0")}`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(fig);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let t0 = null;
+  let onScreen = true;
+  const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (!onScreen) t0 = null; });
+  io.observe(fig);
+  const tick = now => {
+    if (onScreen && !still.matches) { if (t0 === null) t0 = now - last * DUR * 1000; last = ((now - t0) / 1000 / DUR) % 1; place(last); }
+    else t0 = null;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

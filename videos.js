@@ -1,0 +1,28 @@
+// ─────────────────────────────────────────────────────────────
+//  YOUR VIDEO SAMPLES
+//  Add one entry per video. YouTube and Vimeo links both work
+//  (any normal share link: youtube.com/watch?v=…, youtu.be/…, vimeo.com/…).
+//  Save the file and reload the page. Leave the list empty to show
+//  the "samples available on request" note instead.
+//
+//  Example:
+//  {
+//    title: "The Companion — Scene Edit",
+//    role: "Editor",
+//    year: "2025",
+//    note: "Tension-building cut of the hallway scene.",
+//    url: "https://youtu.be/XXXXXXXXXXX"
+//  },
+// ─────────────────────────────────────────────────────────────
+
+window.VIDEOS = [
+
+];
+
+// ─────────────────────────────────────────────────────────────
+//  YOUR LINKEDIN PROFILE
+//  Paste your profile link between the quotes. It must look like
+//  https://www.linkedin.com/in/your-name  (not the /feed/ link).
+//  The LinkedIn button in the Contact section appears once this is set.
+// ─────────────────────────────────────────────────────────────
+window.LINKEDIN = "";
