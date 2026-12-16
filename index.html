@@ -62,6 +62,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
 .alt .card{background:var(--bg)}
 .frame{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center}
 .frame iframe,.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.frame video,video:fullscreen,video:-webkit-full-screen{object-fit:contain !important;background:#000}
 .play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6));cursor:pointer;display:grid;place-items:center}
 .play span{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .play span::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:5px}
