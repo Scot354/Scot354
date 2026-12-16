@@ -61,7 +61,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .alt .card{background:var(--bg)}
 .frame{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center}
-.frame iframe,.frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.frame iframe,.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6));cursor:pointer;display:grid;place-items:center}
 .play span{width:68px;height:68px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .play span::after{content:"";border-left:20px solid #fff;border-block:12px solid transparent;margin-left:5px}
@@ -275,7 +275,7 @@ nav .links a{flex:none;padding:12px 0}
       return { embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1`, thumb: "" };
     return null;
   };
-  const vids = (window.VIDEOS || []).map(v => ({ ...v, src: parse(v.url) })).filter(v => v.src);
+  const vids = (window.VIDEOS || []).map(v => ({ ...v, src: v.file ? { file: v.file, thumb: v.poster || "" } : parse(v.url) })).filter(v => v.src);
   const reel = document.getElementById("reel");
   if (!vids.length) {
     reel.innerHTML = `<div class="empty">
@@ -294,7 +294,9 @@ nav .links a{flex:none;padding:12px 0}
     reel.addEventListener("click", e => {
       const b = e.target.closest(".play"); if (!b) return;
       const v = vids[+b.dataset.i];
-      b.parentElement.innerHTML = `<iframe src="${esc(v.src.embed)}" title="${esc(v.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      b.parentElement.innerHTML = v.src.file
+        ? `<video src="${esc(v.src.file)}" controls autoplay playsinline preload="metadata"></video>`
+        : `<iframe src="${esc(v.src.embed)}" title="${esc(v.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     });
   }
 

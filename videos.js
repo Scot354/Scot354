@@ -2,6 +2,8 @@
 //  YOUR VIDEO SAMPLES
 //  Add one entry per video. YouTube and Vimeo links both work
 //  (any normal share link: youtube.com/watch?v=…, youtu.be/…, vimeo.com/…).
+//  For a video file stored on the site, use  file: "videos/name.mp4"
+//  (and optionally  poster: "videos/name.jpg") instead of url.
 //  Save the file and reload the page. Leave the list empty to show
 //  the "samples available on request" note instead.
 //
@@ -16,7 +18,13 @@
 // ─────────────────────────────────────────────────────────────
 
 window.VIDEOS = [
-
+  {
+    title: "The Matrix — Fan Edit (V Zero Edition)",
+    role: "Editor",
+    note: "A clip from my fan re-edit of The Matrix (1999).",
+    file: "videos/matrix-fan-edit.mp4",
+    poster: "videos/matrix-fan-edit.jpg"
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────
