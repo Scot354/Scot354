@@ -19,9 +19,9 @@
 
 window.VIDEOS = [
   {
-    title: "The Matrix — Fan Edit (V Zero Edition)",
+    title: "The Matrix: Transmission Zero",
     role: "Editor",
-    note: "A clip from my fan re-edit of The Matrix (1999).",
+    note: "Neo, a computer software engineer, discovers he's trapped in a virtual nightmare inadvertently created by mankind, showing the catastrophic events that led to humanity's downfall.",
     file: "videos/matrix-fan-edit.mp4",
     poster: "videos/matrix-fan-edit.jpg"
   },
